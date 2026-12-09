@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Forensics (CSSF4021P) — 90+ Exam Mastery Hub</title>
+  <link rel="stylesheet" href="study-hub/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-badge">CSSF4021P</span>
+        <div>
+          <h1>Digital Forensics — 90+ Exam Mastery Hub</h1>
+          <div class="brand-sub">Dual-Column Study Workspace · Slides &amp; PDF Portion + 200 Solved Questions (Units I, II &amp; VI–X)</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="mastery-pill" title="Questions marked Mastered">
+          <div class="mastery-bar-track"><div class="mastery-bar-fill" id="masteryBar"></div></div>
+          <span id="masteryText">0/200 Mastered (0%)</span>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Workspace Layout">
+          <button type="button" data-layout="split" class="active">Split View</button>
+          <button type="button" data-layout="pdf">Focus PDF</button>
+          <button type="button" data-layout="qa">Focus Q&amp;A</button>
+        </div>
+
+        <button type="button" class="btn btn-accent" id="cheatSheetBtn">90+ Cheat Sheet</button>
+        <button type="button" class="btn" id="quizModeBtn" title="Hide all answers to test yourself">Quiz Mode</button>
+        <button type="button" class="btn" id="themeBtn">Dark Mode</button>
+      </div>
+    </div>
+
+    <nav class="unit-strip" id="unitStrip" aria-label="Filter by Unit"></nav>
+  </header>
+
+  <main class="workspace layout-split" id="workspace">
+    <!-- LEFT COLUMN: PDF PORTION -->
+    <section class="pane pane-left" id="paneLeft" aria-label="PDF Portion">
+      <div class="pane-header">
+        <div class="pane-title-row">
+          <div class="pane-title">
+            <span>PDF Portion</span>
+            <span class="badge badge-type" id="pdfPageBadge">63 pages</span>
+          </div>
+          <div class="segmented" role="group" aria-label="PDF Category">
+            <button type="button" data-pdftab="slides" class="active">Lecture Slides (6)</button>
+            <button type="button" data-pdftab="qbanks">Original Q-Banks (3)</button>
+          </div>
+        </div>
+
+        <div class="pdf-controls-row">
+          <select id="pdfSelect" class="pdf-select" aria-label="Select PDF Document"></select>
+          <button type="button" class="btn" id="toggleNotesBtn">Key Notes</button>
+          <a id="openPdfTab" class="btn btn-primary" href="#" target="_blank" rel="noopener">Open in New Tab</a>
+        </div>
+      </div>
+
+      <div class="unit-notes-box hidden" id="unitNotesBox"></div>
+
+      <div class="pdf-viewer-wrap">
+        <iframe id="pdfFrame" title="Course PDF Viewer"></iframe>
+        <div id="pdfFallback" class="pdf-fallback"></div>
+      </div>
+    </section>
+
+    <!-- RESIZABLE DIVIDER -->
+    <div class="resizer" id="resizer" title="Drag to resize columns"></div>
+
+    <!-- RIGHT COLUMN: QUESTION BANK & SOLUTIONS -->
+    <section class="pane pane-right" id="paneRight" aria-label="Question Bank and Solutions">
+      <div class="qa-toolbar">
+        <div class="search-row">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search questions, formulas, event IDs, Registry paths, BSA Sec 63..."
+            aria-label="Search Question Bank"
+          />
+          <label class="sync-label" title="Keep the selected unit synchronized between PDF and Q&A">
+            <input type="checkbox" id="syncPdfCheck" />
+            Sync with PDF
+          </label>
+        </div>
+
+        <div class="filter-row">
+          <select id="marksFilter" class="filter-select" aria-label="Filter by Marks">
+            <option value="all">All Marks</option>
+            <option value="2">2 Marks</option>
+            <option value="4">4 Marks</option>
+            <option value="5">5 Marks</option>
+            <option value="10">10 Marks</option>
+            <option value="20">20 Marks</option>
+          </select>
+
+          <select id="typeFilter" class="filter-select" aria-label="Filter by Type">
+            <option value="all">All Types</option>
+            <option value="Theory">Theory</option>
+            <option value="Conceptual">Conceptual</option>
+            <option value="Numerical">Numerical</option>
+            <option value="Case-based">Case-based</option>
+            <option value="Design">Design</option>
+          </select>
+
+          <select id="sourceFilter" class="filter-select" aria-label="Filter by Solution Source">
+            <option value="all">All Sources</option>
+            <option value="expert">90+ Expert (Units VI–X)</option>
+            <option value="official">Official PDF (Units I–II)</option>
+          </select>
+
+          <select id="statusFilter" class="filter-select" aria-label="Filter by Study Status">
+            <option value="all">All Status</option>
+            <option value="unstudied">Unstudied</option>
+            <option value="review">Needs Review</option>
+            <option value="mastered">Mastered</option>
+            <option value="bookmarked">★ Bookmarked</option>
+          </select>
+
+          <button type="button" class="btn" id="expandAllBtn">Expand All</button>
+          <button type="button" class="btn" id="collapseAllBtn">Collapse All</button>
+        </div>
+
+        <div class="qa-stats-bar">
+          <span id="qaCountText">Showing 200 of 200 questions</span>
+          <span>Click any question to toggle solution · <strong>Units VI–X</strong> 100% solved &amp; verified</span>
+        </div>
+      </div>
+
+      <div class="qa-list" id="qaList"></div>
+    </section>
+  </main>
+
+  <!-- 90+ EXAM CHEAT SHEET MODAL -->
+  <div class="modal-backdrop" id="cheatModal" role="dialog" aria-modal="true" aria-labelledby="cheatModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="cheatModalTitle">90+ Digital Forensics Quick-Revision Cheat Sheet</h2>
+        <button type="button" class="btn" id="closeCheatModal">Close (Esc)</button>
+      </div>
+      <div class="modal-tabs" id="cheatTabs"></div>
+      <div class="modal-body" id="cheatBody"></div>
+    </div>
+  </div>
+
+  <!-- DATA SCRIPTS (works directly via file:// or http://localhost without CORS) -->
+  <script src="study-hub/data/catalog.js"></script>
+  <script src="study-hub/data/unit1.js"></script>
+  <script src="study-hub/data/unit2.js"></script>
+  <script src="study-hub/data/unit6.js"></script>
+  <script src="study-hub/data/unit7.js"></script>
+  <script src="study-hub/data/unit8.js"></script>
+  <script src="study-hub/data/unit9.js"></script>
+  <script src="study-hub/data/unit10.js"></script>
+  <script src="study-hub/app.js"></script>
+</body>
+</html>
